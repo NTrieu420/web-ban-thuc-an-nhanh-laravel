@@ -8,7 +8,7 @@ on:
 jobs:
   web-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 30 # Giới hạn thời gian tối đa cho job này (30 phút)
+    timeout-minutes: 30
 
     steps:
       - name: Lấy code từ GitHub
@@ -28,15 +28,21 @@ jobs:
           npm install
           npm run build
 
-      - name: Upload code lên InfinityFree qua FTP
+      - name: Nén code thành file zip
+        run: |
+          # Loại bỏ các thư mục không cần thiết trước khi nén
+          rm -rf node_modules .git .github tests
+          # Nén toàn bộ thư mục hiện tại thành deploy.zip
+          zip -r deploy.zip . -x "*.git*" "node_modules/*" "tests/*" ".env"
+
+      - name: Upload file zip lên InfinityFree qua FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: /htdocs/
-          timeout: 600000 # Tăng timeout truyền file lên 10 phút
-          dangerous-clean-slate: true
+          timeout: 600000
           exclude: |
             **/.git*
             **/.git/**
@@ -45,14 +51,9 @@ jobs:
             **/tests/**
             **/.env
             **/.env.example
-            **/storage/**
+            **/storage/logs/**
+            **/storage/framework/cache/**
+            **/storage/framework/sessions/**
+            **/storage/framework/views/**
             **/bootstrap/cache/**
-            **/package-lock.json
-            **/README.md
-            **/AGENTS.md
-            **/CLAUDE.md
-            **/phpunit.xml
-            **/vite.config.js
-            **/postcss.config.js
-            **/tailwind.config.js
             **/.ftpquota
