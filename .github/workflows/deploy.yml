@@ -8,6 +8,7 @@ on:
 jobs:
   web-deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 30 # Giới hạn thời gian tối đa cho job này (30 phút)
 
     steps:
       - name: Lấy code từ GitHub
@@ -34,9 +35,7 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: /htdocs/
-          timeout: 600000
-          connTimeout: 30000
-          passive-mode: true
+          timeout: 600000 # Tăng timeout truyền file lên 10 phút
           exclude: |
             **/.git*
             **/.git/**
@@ -50,3 +49,11 @@ jobs:
             **/storage/framework/sessions/**
             **/storage/framework/views/**
             **/bootstrap/cache/**
+            **/package-lock.json
+            **/README.md
+            **/AGENTS.md
+            **/CLAUDE.md
+            **/phpunit.xml
+            **/vite.config.js
+            **/postcss.config.js
+            **/tailwind.config.js
