@@ -36,6 +36,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: /htdocs/
           timeout: 600000 # Tăng timeout truyền file lên 10 phút
+          dangerous-clean-slate: true
           exclude: |
             **/.git*
             **/.git/**
@@ -44,10 +45,7 @@ jobs:
             **/tests/**
             **/.env
             **/.env.example
-            **/storage/logs/**
-            **/storage/framework/cache/**
-            **/storage/framework/sessions/**
-            **/storage/framework/views/**
+            **/storage/**
             **/bootstrap/cache/**
             **/package-lock.json
             **/README.md
