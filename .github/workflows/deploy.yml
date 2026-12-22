@@ -57,3 +57,4 @@ jobs:
             **/vite.config.js
             **/postcss.config.js
             **/tailwind.config.js
+            **/.ftpquota
