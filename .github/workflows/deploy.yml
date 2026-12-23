@@ -38,6 +38,9 @@ jobs:
           timeout: 600000
           exclude: |
             **/vendor/**
+            **/public/uploads/**
+            **/storage/**
+            **/bootstrap/cache/**
             **/.git*
             **/.git/**
             **/.github/**
@@ -45,11 +48,8 @@ jobs:
             **/tests/**
             **/.env
             **/.env.example
-            **/storage/logs/**
-            **/storage/framework/cache/**
-            **/storage/framework/sessions/**
-            **/storage/framework/views/**
-            **/bootstrap/cache/**
+            **/.ftp-deploy-sync-state.json
+            **/.ftpquota
             **/package-lock.json
             **/README.md
             **/AGENTS.md
@@ -58,4 +58,3 @@ jobs:
             **/vite.config.js
             **/postcss.config.js
             **/tailwind.config.js
-            **/.ftpquota
